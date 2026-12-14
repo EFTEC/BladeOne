@@ -130,7 +130,7 @@ class OtherTest extends AbstractBladeTestCase
     {
         $this->assertEquals('<span class="p-4 text-gray-500 bg-red"></span>
 <span class="p-4 text-gray-500 bg-red"></span>
-<span class="background-color: red font-weight: bold"></span>
+<span style="background-color: red; font-weight: bold;"></span>
 <span style="background-color: red; font-weight: bold;"></span>
 ', $this->blade->run("v11.test", ["list" => []]));
     }
