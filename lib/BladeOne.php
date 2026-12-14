@@ -4332,7 +4332,8 @@ class BladeOne
 
     protected function compileStyle($expression): string
     {
-        return $this->phpTag . "echo 'class=\"'.\$this->runtimeStyle($expression).'\"' ?>";
+        $expression = rtrim(trim($this->stripParentheses($expression)), ',') ?: '[]';
+        return $this->phpTag . "echo 'style=\"'.\$this->runtimeStyle($expression, '; ').'\"' ?>";
     }
 
     protected function compileClass($expression): string
